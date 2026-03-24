@@ -1,0 +1,20 @@
+name: Notify Backend on Push
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send notification
+        run: |
+          curl -X POST https://webhook.site/1528b337-10e3-4d8b-b559-78eb7f172f45 \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: ${{ secrets.BACKEND_API_KEY }}" \
+            -d '{
+              "commit": "${{ github.sha }}",
+              "message": "${{ github.event.head_commit.message }}",
+              "author": "${{ github.event.head_commit.author.name }}"
+            }'
